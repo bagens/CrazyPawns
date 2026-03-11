@@ -1,11 +1,13 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class SocketManager : MonoBehaviour
 {
     public static SocketManager Instance;
 
-    private Socket firstSelected = null; // первый выбранный сокет
-
+    private Socket firstSelected = null; 
+    private Dictionary<Socket, Color> originalColors = new Dictionary<Socket, Color>();
     void Awake()
     {
         if (Instance == null)
@@ -17,22 +19,60 @@ public class SocketManager : MonoBehaviour
     // Вызывается сокетом при клике
     public void SelectSocket(Socket s)
     {
-        // Если первый сокет еще не выбран
+        if (s == null) return;
+
+        // если кликнули на уже выбранный сокет — снимаем выделение
+        if (firstSelected == s)
+        {
+            HighlightSocket(s, false);
+            firstSelected = null;
+            return;
+        }
+
+        // выделяем текущий сокет
+        HighlightSocket(s, true);
+
         if (firstSelected == null)
         {
-            firstSelected = s;
+            firstSelected = s; // это первый выбранный сокет
         }
         else
         {
-            // Проверяем, что второй сокет не из той же пешки
+            // второй выбранный сокет — проверяем родителя
             if (s.parentPawn != firstSelected.parentPawn)
             {
-                // Создаём соединение
+                // создаём соединение
                 Connection.CreateConnection(firstSelected, s);
             }
 
-            // Сбрасываем первый выбор для следующей линии
+            // снимаем подсветку первого и второго
+            HighlightSocket(firstSelected, false);
+            HighlightSocket(s, false);
+
+            // сбрасываем выбор
             firstSelected = null;
         }
     }
+
+   void HighlightSocket(Socket s, bool highlight)
+    {
+        Renderer r = s.GetComponent<Renderer>();
+        if (r == null) return;
+
+        if (highlight)
+        {
+            // сохраняем исходный цвет, если ещё не сохраняли
+            if (!originalColors.ContainsKey(s))
+                originalColors[s] = r.material.color;
+
+            r.material.color = Color.yellow; // подсветка
+        }
+        else
+        {
+            // восстанавливаем исходный цвет
+            if (originalColors.ContainsKey(s))
+                r.material.color = originalColors[s];
+        }
+    }
+
 }

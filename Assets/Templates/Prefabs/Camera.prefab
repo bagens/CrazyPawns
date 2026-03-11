@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5123404994487423726}
   - component: {fileID: 1559381485759989653}
   - component: {fileID: 3593560773474773754}
+  - component: {fileID: 4544084630116071519}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -107,7 +108,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 1
+  m_RenderPostProcessing: 0
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -128,3 +129,19 @@ MonoBehaviour:
     mipBias: 0
     varianceClampScale: 0.9
     contrastAdaptiveSharpening: 0
+--- !u!114 &4544084630116071519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4420021947619040812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6d2631705634b779261118740f0f69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pawnSelector: {fileID: 0}
+  zoomSpeed: 10
+  minZoom: 5
+  maxZoom: 25

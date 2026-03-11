@@ -15,7 +15,8 @@ public class PawnSelector : MonoBehaviour
 
   
     void Update()
-    {
+    {   
+        
         
         if (Input.GetMouseButtonDown(0))
         {
@@ -39,7 +40,8 @@ public class PawnSelector : MonoBehaviour
                 
                
             }
-            Debug.Log(hit.collider.gameObject.name);
+            if(hit.collider != null)
+                Debug.Log(hit.collider.gameObject.name);
 
         }
     }

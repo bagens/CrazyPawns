@@ -7,6 +7,7 @@ public class Socket : MonoBehaviour
     public GameObject parentPawn;
     public List<Connection> connection = new List<Connection>();
     
+    
     void Start()
     {
         
@@ -18,8 +19,11 @@ public class Socket : MonoBehaviour
 
         
     }
-    void   OnMouseDown() {
+    void   OnMouseDown() 
+    {
+        SocketManager.Instance.isDraggingSocket = true;
         SocketManager.Instance.SelectSocket(this);
+        
         
     }
     public bool TryConnect(Socket other)
@@ -29,5 +33,9 @@ public class Socket : MonoBehaviour
         
          Connection.CreateConnection(this, other);
         return true;
+    }
+    void OnMouseUp()
+    {
+        SocketManager.Instance.isDraggingSocket = false;
     }
 }

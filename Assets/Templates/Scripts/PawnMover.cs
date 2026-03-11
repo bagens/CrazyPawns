@@ -35,11 +35,11 @@ public class PawnMover : MonoBehaviour
 
     void Update()
     {
+
+        if (SocketManager.Instance.isDraggingSocket) return;
         if (pawnSelector.selectedPawn != null &&  Input.GetMouseButton(0))
         {
-             if (!IsPointerOverSocket())
-            MovePawn();
-
+              MovePawn();
         }
 
 
@@ -47,6 +47,7 @@ public class PawnMover : MonoBehaviour
         {
             ReleasePawn();
         }
+
     }
 
     void MovePawn()
@@ -131,4 +132,5 @@ public class PawnMover : MonoBehaviour
         }
         return false;
     }
+
 }

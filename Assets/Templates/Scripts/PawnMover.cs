@@ -35,13 +35,13 @@ public class PawnMover : MonoBehaviour
 
     void Update()
     {
-        if (pawnSelector.selectedPawn == null)
-            return;
-
-        if (Input.GetMouseButton(0))
+        if (pawnSelector.selectedPawn != null &&  Input.GetMouseButton(0))
         {
+             if (!IsPointerOverSocket())
             MovePawn();
+
         }
+
 
         if (Input.GetMouseButtonUp(0))
         {
@@ -120,5 +120,15 @@ public class PawnMover : MonoBehaviour
         pawnRenderers = null;
         originalMats = null;
         isOut = false;
+    }
+    bool IsPointerOverSocket()
+    {
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, 100))
+        {
+            return hit.collider.GetComponent<Socket>() != null;
+        }
+        return false;
     }
 }

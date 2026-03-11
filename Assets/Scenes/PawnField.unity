@@ -214,6 +214,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pawnSelector: {fileID: 319660642}
+  currentPawn: {fileID: 4336407271673045507, guid: 2c0325599477842329501387d1984e5b,
+    type: 3}
   settings: {fileID: 11400000, guid: c3b00c709b1f94f22a212add39c80449, type: 2}
   cellSize: 1.5
 --- !u!1 &410087039

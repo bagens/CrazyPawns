@@ -15,11 +15,11 @@ public class CheckerboardGenerator : MonoBehaviour
         int z = 0;
         float cellSize = 1.5f;//размер одной клетки(префаб клетки не меняется)
         float boardSize = cellSize * size;//это общая ширина и длина доски (если она квадратная)
-        float offset= boardSize / 2;
-        float minX = - boardSize/2;
-        float maxX =  boardSize/2;
-        float minZ = - boardSize/2;
-        float maxZ =  boardSize/2;
+        float offset= boardSize / 2 - cellSize / 2 ;
+        float minX = - boardSize/ 2;
+        float maxX =  boardSize/ 2;
+        float minZ = - boardSize/ 2;
+        float maxZ =  boardSize/ 2;
         
 
         for (x= 0; x < size; x++)
